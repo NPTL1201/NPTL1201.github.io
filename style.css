@@ -181,7 +181,8 @@ img { display: block; max-width: 100%; }
   letter-spacing: .075em;
   color: var(--soft);
 }
-.section-title h2 {
+.section-title h2,
+.contact-heading {
   margin: 0;
   font-family: var(--sans);
   font-size: .78rem;
@@ -205,6 +206,83 @@ img { display: block; max-width: 100%; }
 }
 .biography p { margin: 0 0 1.3rem; }
 .biography p:last-child { margin-bottom: 0; }
+
+.scholar-overview {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+  padding: 1.2rem 0 1.65rem;
+}
+.scholar-summary h3,
+.citation-history figcaption {
+  margin: 0;
+  font: 600 .78rem/1.4 var(--sans);
+}
+.scholar-metrics {
+  display: flex;
+  gap: 1.8rem;
+  margin: 1.2rem 0 .9rem;
+}
+.scholar-metrics div { display: flex; flex-direction: column-reverse; }
+.scholar-metrics dt,
+.snapshot-date,
+.citation-history figcaption span {
+  font: normal .74rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.scholar-metrics dd {
+  margin: 0 0 .28rem;
+  color: var(--accent);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.snapshot-date, .citation-history { margin: 0; }
+.citation-history figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.citation-chart {
+  --plot-height: 5.75rem;
+  --axis-max: 300;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: .6rem 0 0;
+  font: .72rem/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.citation-chart > div { display: flex; flex-direction: column-reverse; }
+.citation-chart dt {
+  padding-top: .4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.citation-chart dd {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: calc(var(--plot-height) + 1.5rem);
+  margin: 0;
+}
+.citation-chart dd::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  margin-top: .25rem;
+  width: min(52%, 2rem);
+  height: calc(var(--plot-height) * var(--count) / var(--axis-max));
+  background: var(--accent);
+}
+.citation-chart .partial-year dd::after {
+  border: 1px solid var(--accent);
+  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--accent) 3px 4px);
+}
 
 .publication-list {
   list-style: none;
@@ -313,28 +391,63 @@ img { display: block; max-width: 100%; }
   color: var(--muted);
 }
 
-.contact-list { border-top: 1px solid var(--line); }
+.mentorship-intro {
+  max-width: 64ch;
+  margin: 0 0 1.4rem;
+  font-size: 1.03rem;
+}
+.mentorship-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-block: 1px solid var(--line);
+  text-align: left;
+}
+.mentorship-table th,
+.mentorship-table td {
+  border-bottom: 1px solid var(--line);
+  padding: .65rem 0;
+  vertical-align: baseline;
+}
+.mentorship-table th:first-child { width: 32%; padding-right: 1rem; }
+.mentorship-table thead th,
+.mentorship-table td { font-family: var(--sans); color: var(--muted); }
+.mentorship-table thead th {
+  font-size: .69rem;
+  font-weight: 500;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.mentorship-table tbody th { font-size: .96rem; font-weight: 500; }
+.mentorship-table td { font-size: .81rem; line-height: 1.5; }
+
+.hero-contact { max-width: 34rem; margin-top: 1.8rem; }
+.hero-contact, #mentorship { scroll-margin-top: 4.5rem; }
+.contact-list { margin: .55rem 0 0; border-top: 1px solid var(--line); }
 .contact-row {
   display: grid;
-  grid-template-columns: 128px 1fr;
-  gap: 2rem;
-  padding: 1rem 0 1.08rem;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .55rem;
+  padding: .48rem 0;
   border-bottom: 1px solid var(--line);
 }
-.contact-row > span {
+.contact-row dt {
   font-family: var(--sans);
   font-size: .66rem;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.contact-row div {
+.contact-row dd {
   display: flex;
   flex-wrap: wrap;
-  gap: .3rem 1.5rem;
+  gap: .2rem 1.1rem;
+  margin: 0;
 }
 .contact-row a {
-  font-size: .93rem;
+  font-size: .89rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   text-underline-offset: .2em;
   text-decoration-thickness: 1px;
   text-decoration-color: #c5c0b8;
@@ -363,6 +476,7 @@ img { display: block; max-width: 100%; }
   }
   .portrait { width: 270px; }
   .content-section { grid-template-columns: 150px minmax(0, 1fr); }
+  .scholar-overview { grid-template-columns: 1fr; gap: 1.5rem; }
   .education-period { grid-template-columns: 120px 1fr; gap: 1.75rem; }
   .parallel-training { gap: 1.7rem; }
   .training-block + .training-block { padding-left: 1.7rem; }
@@ -412,9 +526,14 @@ img { display: block; max-width: 100%; }
   }
 
   .honors-list li { grid-template-columns: 1fr; gap: .18rem; }
-  .contact-row { grid-template-columns: 1fr; gap: .42rem; }
-  .contact-row div { flex-direction: column; gap: .2rem; align-items: flex-start; }
+  .mentorship-table th:first-child { width: 36%; }
+  .hero-contact, #mentorship { scroll-margin-top: 1rem; }
   .site-footer { padding-block: 20px 28px; }
+}
+
+@media (max-width: 720px) and (scripting: none) {
+  .nav-toggle { display: none; }
+  .site-nav { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -427,4 +546,5 @@ img { display: block; max-width: 100%; }
   .page-width { width: 100%; max-width: none; }
   .hero { min-height: 0; padding: 20pt 0; }
   .content-section { padding: 18pt 0; }
+  .citation-chart { print-color-adjust: exact; }
 }
